@@ -46,7 +46,7 @@ If you use this node, please notify Peikaw through Discord DM or the Discord ser
 For access requests, setup assistance, or questions about either node:
 
 - Contact Peikaw on Discord.
-- Join the Peikaw Discord server: `https://discord.gg/U5KMe7vkpu`
+- Join the Peikaw Discord server: https://discord.gg/U5KMe7vkpu
 
 ## Related Project
 
