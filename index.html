@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Peikaw's Lavalink infrastructure, primarily powering Super Alpha Do.">
+  <title>Peikaw Lavalink</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: #111a2a;
+      --border: #26364d;
+      --text: #edf3ff;
+      --muted: #9baac0;
+      --cyan: #67e8f9;
+      --purple: #b6a0ff;
+      --green: #86efac;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 0%, #172b46, transparent 38%),
+        radial-gradient(ellipse at 90% 15%, #251b42, transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, sans-serif;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1050px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: 2px;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .nav a {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 0 65px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 13px;
+      border: 1px solid #67e8f944;
+      border-radius: 30px;
+      color: var(--cyan);
+      font-size: .85rem;
+      background: #67e8f90c;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.1;
+      letter-spacing: -3px;
+      margin: 22px 0 15px;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, var(--cyan), #a5b4fc, var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px;
+    }
+
+    .btn {
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      background: #ffffff08;
+      font-weight: 650;
+    }
+
+    .btn.primary {
+      background: linear-gradient(100deg, #155e75, #4c1d95);
+      border-color: #67e8f966;
+    }
+
+    .section-title {
+      margin: 25px 0 20px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .section-title p {
+      margin: 5px 0;
+      color: var(--muted);
+    }
+
+    .nodes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(160deg, #151f31, #0d1421);
+      box-shadow: 0 18px 55px #0003;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 30px;
+      border: 1px solid #a78bfa55;
+      color: var(--purple);
+      font-size: .75rem;
+    }
+
+    .tag.public {
+      color: var(--green);
+      border-color: #86efac55;
+    }
+
+    .card h3 {
+      margin: 16px 0 5px;
+      font-size: 1.4rem;
+    }
+
+    .description {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .connection {
+      background: #080e19;
+      border: 1px solid #ffffff10;
+      border-radius: 10px;
+      padding: 13px;
+      margin: 12px 0;
+    }
+
+    .connection small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .connection code {
+      display: block;
+      overflow-wrap: anywhere;
+      color: #dbeafe;
+      font-size: .85rem;
+    }
+
+    .copy {
+      margin-top: 10px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #172235;
+      color: white;
+      cursor: pointer;
+    }
+
+    .copy:hover {
+      border-color: var(--cyan);
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--cyan);
+      background: #67e8f90b;
+      border-radius: 0 10px 10px 0;
+      color: #c8d5e8;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 20px 0 45px;
+    }
+
+    .info {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff05;
+    }
+
+    .info h3 { margin: 0 0 8px; }
+
+    .info p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid #ffffff12;
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media(max-width: 720px) {
+      .nodes, .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 60px 0 45px; }
+
+      .card { padding: 20px; }
+
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">PEIKAW<span>.</span>LAVALINK</div>
+
+    <a href="https://github.com/22-Delux/SuperAlpha-Do">
+      Super Alpha Do ↗
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">
+      Managed by <a data-link="peikaw" href="#">Peikaw</a>
+    </div>
+
+    <h1>
+      Peikaw <span class="gradient">Lavalink</span>
+    </h1>
+
+    <p>
+      Lavalink infrastructure managed by Peikaw, primarily powering
+      Super Alpha Do. Two nodes are available for different use cases,
+      from running your own projects to getting started with a fork
+      of Super Alpha Do.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#nodes">Explore Nodes</a>
+
+      <a class="btn" href="https://github.com/22-Delux/SuperAlpha-Do">
+        GitHub Repository
+      </a>
+    </div>
+  </section>
+
+  <section id="nodes">
+
+    <div class="section-title">
+      <h2>Available Nodes</h2>
+      <p>Two Peikaw-managed Lavalink instances.</p>
+    </div>
+
+    <div class="nodes">
+
+      <!-- NODE 1 -->
+      <article class="card">
+
+        <div class="card-top">
+          <span class="tag">Node 1 · Access by request</span>
+          <span>01</span>
+        </div>
+
+        <h3>Primary Node</h3>
+
+        <p class="description">
+          The more powerful of the two nodes. Primarily used by
+          Super Alpha Do, but also available for other projects.
+        </p>
+
+        <div class="connection">
+          <small>Connection URL</small>
+
+          <code>https://lavalink.peikaw.work.gd:25604</code>
+
+          <button class="copy"
+            data-copy="https://lavalink.peikaw.work.gd:25604">
+            Copy URL
+          </button>
+        </div>
+
+        <div class="note">
+          <strong>Need access?</strong>
+          Contact <a data-link="peikaw" href="#">Peikaw</a>
+          through <a data-link="discord" href="#">Discord DM</a>
+          or join the <a data-link="discord" href="#">Discord server</a>
+          to request access for your bot or project.
+        </div>
+
+      </article>
+
+      <!-- NODE 2 -->
+      <article class="card">
+
+        <div class="card-top">
+          <span class="tag public">Node 2 · Public</span>
+          <span>02</span>
+        </div>
+
+        <h3>Public Node</h3>
+
+        <p class="description">
+          Designed to make running Super Alpha Do easier.
+          Fork the repository, configure your bot, and use
+          this node without setting up your own Lavalink server.
+        </p>
+
+        <div class="connection">
+          <small>Connection URL</small>
+
+          <code>http://lavalink2.peikaw.work.gd:13669</code>
+
+          <button class="copy"
+            data-copy="http://lavalink2.peikaw.work.gd:13669">
+            Copy URL
+          </button>
+        </div>
+
+        <div class="note">
+          <strong>Using this node?</strong>
+          Please notify <a data-link="peikaw" href="#">Peikaw</a>
+          through <a data-link="discord" href="#">Discord DM</a>
+          or the <a data-link="discord" href="#">Discord server</a>
+          so your bot can be identified.
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+
+    <div class="section-title">
+      <h2>Which node should you use?</h2>
+      <p>The intended use of each instance.</p>
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info">
+        <h3>Node 1 — Primary</h3>
+
+        <p>
+          Recommended if you want the more powerful node.
+          You can request access for self-hosting Super Alpha Do,
+          running your own Discord bot, or other Lavalink projects.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>Node 2 — Public</h3>
+
+        <p>
+          Intended mainly for people forking Super Alpha Do.
+          It removes the need to deploy and maintain a separate
+          Lavalink instance. Please notify Peikaw before using it.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="note" style="margin-bottom:45px">
+
+    <strong>Need help?</strong>
+
+    For access requests, configuration assistance, or questions
+    about the nodes, contact
+    <a data-link="peikaw" href="#">Peikaw</a>
+    or join the
+    <a data-link="discord" href="#">Discord server</a>.
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer">
+
+    <span>
+      © <span id="year"></span>
+      <a data-link="peikaw" href="#">Peikaw</a>
+    </span>
+
+    <span>
+      Primarily powering
+      <a href="https://github.com/22-Delux/SuperAlpha-Do">
+        Super Alpha Do
+      </a>
+    </span>
+
+  </div>
+</footer>
+
+<script>
+  // =====================================
+  // GLOBAL CONFIGURATION
+  // =====================================
+
+  const PEIKAW = {
+    profile: "https://discord.com/users/1491656315423035472",
+    server: "https://discord.gg/U5KMe7vkpu"
+  };
+
+  // =====================================
+  // APPLY GLOBAL DISCORD LINKS
+  // =====================================
+
+  document.querySelectorAll('[data-link="peikaw"]')
+    .forEach(link => {
+      link.href = PEIKAW.profile;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+  document.querySelectorAll('[data-link="discord"]')
+    .forEach(link => {
+      link.href = PEIKAW.server;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+  // =====================================
+  // FOOTER YEAR
+  // =====================================
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // =====================================
+  // COPY CONNECTION URLS
+  // =====================================
+
+  document.querySelectorAll("[data-copy]").forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+      const original = button.textContent;
+
+      try {
+        await navigator.clipboard.writeText(
+          button.dataset.copy
+        );
+
+        button.textContent = "Copied!";
+
+      } catch {
+        button.textContent = "Copy unavailable";
+      }
+
+      setTimeout(() => {
+        button.textContent = original;
+      }, 1500);
+
+    });
+
+  });
+</script>
+
+</body>
+</html>
